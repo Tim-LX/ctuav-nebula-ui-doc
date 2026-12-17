@@ -48,7 +48,7 @@ import '@ct-uav/nebula-ui/text-tooltip/style/css';
       <MyAlarm :sn="cell.payload?.serialNumber" />
     </template>
 
-    <!-- 可选：在右侧默认动作前插入宿主动作 -->
+    <!-- 可选：在右侧默认动作前插入自定义动作 -->
     <template #actions-extra>
       <MyAiActions v-if="cell.showAiActions" :cell="cell" />
     </template>
@@ -77,7 +77,7 @@ import '@ct-uav/nebula-ui/text-tooltip/style/css';
 | `playerType`       | `'live' \| 'stream'`                                                            | 可选，默认 `'live'`          | `stream` 时走 `NeStreamPlayer`，否则走 `NeVideoPlayer`                    |
 | `wsUrl`            | `string`                                                                        | `playerType='stream'` 时必填 | 实时流 host 地址（兼容旧字段 `aiPlayUrl`）                                |
 | `streamId`         | `string`                                                                        | `playerType='stream'` 时必填 | 流 ID（兼容旧字段 `aiStreamId`）                                          |
-| `payload`          | `unknown`                                                                       | 可选                         | 宿主业务原始数据，组件库不解析，仅随 `cell` 透传给插槽/事件               |
+| `payload`          | `unknown`                                                                       | 可选                         | 业务侧原始数据，组件库不解析，仅随 `cell` 透传给插槽/事件               |
 | `showAiActions` 等 | 任意                                                                            | 可选                         | 业务扩展字段，组件库不读取；可在插槽里按需使用                            |
 
 ### VideoMatrixAction
@@ -138,7 +138,7 @@ const cell = {
 | `#player`        | `{ cell }` | 整体替换默认播放器；不传时按 `playerType` 渲染 `NeStreamPlayer` / `NeVideoPlayer`            |
 | `#overlay`       | 无         | 透传给默认 `NeVideoPlayer` 的 `overlay` 插槽，位于视频内容盒内（AI 识别框等坐标对齐内容）    |
 | `#osd`           | 无         | 整体替换 OSD 头部；默认包含标题、任务名、电量、卫星/RTK、状态胶囊、源下拉                    |
-| `#actions-extra` | 无         | 插入到右侧默认动作之前（如宿主 AI 开关按钮）                                                 |
+| `#actions-extra` | 无         | 插入到右侧默认动作之前（如自定义 AI 开关按钮）                                                 |
 | `#actions`       | 无         | 整体替换右侧动作组（不影响左侧内置关闭按钮）                                                 |
 | `#extra`         | 无         | 格级浮层（告警等），层级在 OSD/动作条之上，默认 `pointer-events: none`，内容需自行设置可点击 |
 
@@ -153,7 +153,7 @@ const cell = {
 
 ## 样式
 
-单元格的颜色全部走 `--ne-video-*` 变量，默认值对齐宿主 default 主题，可直接用 CSS 覆盖：
+单元格的颜色全部走 `--ne-video-*` 变量，默认值为默认主题，可直接用 CSS 覆盖：
 
 ```css
 :root {

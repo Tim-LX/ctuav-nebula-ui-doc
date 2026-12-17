@@ -70,7 +70,7 @@ import { filterHtml } from '@ct-uav/nebula-ui/xss';
 
 ## 安全策略要点
 
-默认策略与业务工程原 `src/utils/xss.js` 保持同一套思路，但修了其中几个真实缺陷：
+默认策略要点：
 
 - **URL 协议白名单**（http/https/mailto/tel + 相对地址），先剔除控制字符、解码实体再判协议，黑名单写法拦不住的 `java\tscript:`、`&#106;avascript:` 都会被拒；
 - **属性值统一转义**，杜绝值里带引号闭合属性的注入；

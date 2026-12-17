@@ -1,10 +1,10 @@
 # 主题定制
 
-My UI 采用 CSS 变量 + SCSS 双层变量体系。
+NebulaUI 组件通过 CSS 变量控制配色，支持在运行期覆盖，无需重新编译。
 
-## 运行期：覆盖 CSS 变量
+## 全局变量
 
-无需重新编译，直接覆盖即可换肤：
+在 `:root` 覆盖全局主题变量即可换肤，例如把主色改为紫色：
 
 ```css
 :root {
@@ -12,47 +12,24 @@ My UI 采用 CSS 变量 + SCSS 双层变量体系。
 }
 ```
 
-## 组件级覆盖
+## 组件级变量
 
-只改某个组件，不影响全局：
+只调整某个组件的配色，不影响其他组件：
 
 ```css
-.ne-user-badge-row {
-  --ne-user-badge-row-badge-bg: #f0f0f0;
-  --ne-user-badge-row-badge-color: #722ed1;
+.ne-video-matrix-cell {
+  --ne-video-surface-tertiary: #f0f4ff;
+}
+
+.ne-status-tag {
+  --ne-status-tag-primary-color: #722ed1;
+  --ne-status-tag-primary-bg-color: #f3e8ff;
 }
 ```
 
-## 编译期：覆盖 SCSS 变量
+各组件可覆盖的 token 以对应组件文档为准（例如视频矩阵相关组件见 [NeVideoMatrix](../components/video-matrix.md) 与 [NeVideoMatrixCell](../components/video-matrix-cell.md)）。
 
-> ⚠️ **这段只对「以源码方式使用组件库」有效**，例如 fork 后本地引用、monorepo 里直接引 `src/`。
-> npm 包只发布 `es/` 与 `resolver/`（见 package.json 的 `files`），**不包含 `src/`**，
-> 所以从 npm 安装的包**找不到**下面这个路径。走 npm 安装的场景请用前面的「运行期覆盖 CSS 变量」。
+## 说明
 
-主题变量均以 `!default` 声明，可在引入前覆盖：
-
-```scss
-// 注意：变量层是 partial（源码里是 _var.scss），@use 时写不带下划线的名字
-@use '@ct-uav/nebula-ui/src/styles/common/var' with (
-  $colors: (
-    'primary': (
-      'base': #722ed1,
-    ),
-  )
-);
-```
-
-源码里相关的两个文件：
-
-| 文件                          | 作用                                                                   |
-| ----------------------------- | ---------------------------------------------------------------------- |
-| `src/styles/common/_var.scss` | 主题变量定义层（`$colors` 等 map + 函数/mixin），**无 CSS 输出**       |
-| `src/styles/root.scss`        | 全局 CSS 变量输出层（把上面的定义落成 `:root { --ne-* }`），只产出一次 |
-
-## 暗黑主题
-
-```ts
-import '@ct-uav/nebula-ui/styles/dark/css-vars.css';
-```
-
-暗黑主题只覆盖中性色变量，组件变量因引用全局变量会自动跟随。
+- npm 包只发布构建产物 `es/` 与 `resolver/`，不包含 `src/` 源码，不支持通过 SCSS 源码变量重新编译主题；请使用 CSS 变量覆盖；
+- 当前并非所有组件都完成了组件级 token 拆分，主题体系会随版本迭代逐步完善；未拆分的组件会跟随全局 `--ne-*` 变量。

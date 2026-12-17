@@ -1,6 +1,6 @@
 # NeMatrixLayoutPicker 矩阵布局选择器
 
-矩阵布局设置面板（L2），包含三组布局预设（普通 / L 型 / 包围）、OSD 开关和画面显示模式切换。
+矩阵布局设置面板，包含三组布局预设（普通 / L 型 / 包围）、OSD 开关和画面显示模式切换。
 通常与 `NeMatrixLayoutPicker` + `NeVideoMatrix` 组合使用；布局预设定义只保留在组件库内一份。
 
 ## 引入
@@ -122,7 +122,7 @@ import {
 
 ## 主题
 
-面板颜色走 `--ne-video-panel-*` 变量，默认值为宿主 default 主题；其他项目可直接覆盖：
+面板颜色走 `--ne-video-panel-*` 变量，默认值为默认主题；其他项目可直接覆盖：
 
 ```css
 :root {

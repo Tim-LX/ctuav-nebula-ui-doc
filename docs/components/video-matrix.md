@@ -130,7 +130,7 @@ function onDeviceDragStart(event, device) {
     JSON.stringify({
       id: device.id, // 必须：设备/视频唯一标识
       videoUrl: device.playUrl || device.videoUrl || '', // 直播必须：播放地址
-      payload: device, // 推荐：宿主业务原始数据，组件库不解析
+      payload: device, // 推荐：业务侧原始数据，组件库不解析
     })
   );
 }
@@ -215,7 +215,7 @@ function dropAdapter(raw) {
 | `cell-swap`     | `{ from: number; to: number }`    | 矩阵内部拖拽换位；或外部拖入的设备已存在于其他槽位、与目标空槽交换时       |
 | `drop-external` | `{ raw: unknown; index: number }` | 外部拖入被接受并写入目标槽位后（若发生同设备换位，也会先触发 `cell-swap`） |
 
-通过 `v-model:cells` 更新后的 `cells` 已包含拖入结果；如需同步宿主旧数据结构，监听 `update:cells` 或 `drop-external` 做转换。
+通过 `v-model:cells` 更新后的 `cells` 已包含拖入结果；如需同步业务侧原有数据结构，监听 `update:cells` 或 `drop-external` 做转换。
 
 ## Props
 
@@ -224,7 +224,7 @@ function dropAdapter(raw) {
 | `layout`        | `VideoMatrixLayout`                                      | `{ id: 'grid_4', num: 4, columns: 2, rows: 2 }` | 矩阵布局；`columns/rows` 决定网格，`num` 决定槽位数，`mainItem` 决定主画面跨格           |
 | `fit`           | `'contain' \| 'stretch'`                                 | `'contain'`                                     | 通过上下文透传给单元格内的 `NeVideoPlayer`；`contain` 保持画幅留黑边，`stretch` 拉伸填充 |
 | `osd`           | `boolean`                                                | `true`                                          | 通过上下文透传给单元格，控制 OSD 头部显隐                                                |
-| `readonly`      | `boolean`                                                | `false`                                         | 只读态（如分享页）：禁止拖拽、隐藏底部动作条                                             |
+| `readonly`      | `boolean`                                                | `false`                                         | 只读态（如只读展示）：禁止拖拽、隐藏底部动作条                                             |
 | `dropAdapter`   | `(raw: unknown) => Partial<VideoMatrixCellData> \| null` | `null`                                          | 外部拖入数据适配器，返回 `null` 拒绝本次拖入；不传时直接把 `raw` 当 patch                |
 | `v-model:cells` | `VideoMatrixCellData[]`                                  | `[]`                                            | 槽位数组，长度应与 `layout.num` 一致                                                     |
 
@@ -289,4 +289,4 @@ import {
 }
 ```
 
-- 需要宿主主题联动时，在宿主侧把 `--ne-video-*` 映射到自己的调色板变量即可，组件库内部不依赖宿主 CSS 变量。
+- 需要与业务侧主题联动时，在业务侧把 `--ne-video-*` 映射到自己的调色板变量即可，组件库内部不依赖业务侧 CSS 变量。

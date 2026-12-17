@@ -1,22 +1,20 @@
 # ctuav-nebula-ui-doc
 
-NebulaUI（`@ct-uav/nebula-ui`）组件库文档站，基于 VitePress 构建，部署在 GitHub Pages。
+NebulaUI（`@ct-uav/nebula-ui`）组件库对外文档站，基于 VitePress 构建，部署在 GitHub Pages。
 
 - 在线文档：https://tim-lx.github.io/ctuav-nebula-ui-doc/
 - npm 包：https://www.npmjs.com/package/@ct-uav/nebula-ui
-- 源码仓库：`nebula-ui`（内网代码平台）
 
 ## 文档结构
 
 ```text
 docs/
 ├─ index.md                 首页
-├─ guide/                   安装、接入、快速上手、主题、XSS、贡献指南
-├─ components/              组件使用说明（当前：视频矩阵相关组件）
-└─ design/                  组件分层规范、架构方案与治理手册
+├─ guide/                   安装、快速上手、从零接入、主题定制、XSS 防护
+└─ components/              已开放组件使用说明（当前：视频矩阵相关组件）
 ```
 
-目前组件文档包含：
+当前组件文档：
 
 - [NeVideoMatrix 视频矩阵](./docs/components/video-matrix.md)（含拖拽 `dataTransfer` 数据契约）
 - [NeVideoMatrixCell 视频矩阵单元格](./docs/components/video-matrix-cell.md)

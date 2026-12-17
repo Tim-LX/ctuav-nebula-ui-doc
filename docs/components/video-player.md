@@ -1,6 +1,6 @@
 # NeVideoPlayer 视频播放器
 
-`NeVideoPlayer` 是对 LivePlayer 的封装（L1），在原始播放器之上统一处理：
+`NeVideoPlayer` 是对 LivePlayer 的封装，在原始播放器之上统一处理：
 
 - 按 `aspect` + 容器尺寸计算内容盒，保持画幅居中（黑边留在外层容器），`#overlay` 插槽放在内容盒内部，AI 识别框等坐标内容可直接对齐画面；
 - 容器尺寸变化自动重算（`ResizeObserver` + 防抖），并对外抛出播放器矩形；
@@ -87,7 +87,7 @@ function onSnapshot(image) {
 | `fit`                  | `'contain' \| 'stretch'` | `'contain'`                       | `contain` 保持画幅留黑边；`stretch` 交给 LivePlayer 拉伸填充 |
 | `rotate`               | `boolean`                | `false`                           | 旋转成横屏（竖屏容器里放横屏画面）                           |
 
-> 视频矩阵的 `NeVideoMatrixCell` 在渲染 `NeVideoPlayer` 时会显式传入 `autoplay / muted / live / loop / fluent / hideStretchButton / contentId / fit`，与宿主矩阵行为对齐；直接使用本组件时按上表默认值生效。
+> 视频矩阵的 `NeVideoMatrixCell` 在渲染 `NeVideoPlayer` 时会显式传入 `autoplay / muted / live / loop / fluent / hideStretchButton / contentId / fit`，与视频矩阵中的默认行为对齐；直接使用本组件时按上表默认值生效。
 
 ## 事件
 

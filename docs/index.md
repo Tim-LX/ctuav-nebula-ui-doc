@@ -4,7 +4,7 @@ layout: home
 hero:
   name: NebulaUI
   text: ctuav 的 Vue 3 + Element Plus 组件库
-  tagline: 按需引入 · Tree-shaking · 主题 token · 视频矩阵 / 实时流播放
+  tagline: 按需引入 · Tree-shaking · 主题变量 · 视频矩阵 / 实时流播放
   actions:
     - theme: brand
       text: 快速上手
@@ -19,8 +19,8 @@ hero:
 features:
   - title: 按需引入
     details: 基于 ESM + preserveModules 构建，配合 unplugin-vue-components 自动按需加载组件与样式
-  - title: 主题系统
-    details: CSS 变量 + SCSS 双层变量体系，支持运行期换肤与编译期定制，内置暗黑主题
+  - title: 主题变量
+    details: 使用 CSS 变量控制组件配色，支持运行期覆盖全局变量与组件级 token
   - title: TypeScript
-    details: 完整的类型声明，开箱即用的类型提示
+    details: 组件提供 TypeScript 类型声明与 props/events 类型提示
 ---
